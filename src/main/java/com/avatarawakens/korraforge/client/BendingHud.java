@@ -58,8 +58,10 @@ public final class BendingHud {
 
     // ---- look ----
 
-    private static final int ROW_H = 12;
-    private static final int PAD = 5;
+    /** The board is drawn at this size of the normal GUI scale, so it doesn't crowd the screen. */
+    private static final float SCALE = 0.75f;
+    private static final int ROW_H = 11;
+    private static final int PAD = 4;
     private static final int MARGIN = 4;
     private static final int BG = 0xB80C1118;
     private static final int ROW_SELECTED = 0x38FFFFFF;
@@ -75,7 +77,16 @@ public final class BendingHud {
         }
         if (!show || ClientWheel.element.isEmpty() || mc.options.hideGui || mc.options.renderDebug) return;
         if (mc.screen instanceof WheelScreen) return;   // the wheel shows the same moves, bigger
+        g.pose().pushPose();
+        g.pose().scale(SCALE, SCALE, 1);
+        try {
+            draw(mc, g, Math.round(sw / SCALE), Math.round(sh / SCALE));
+        } finally {
+            g.pose().popPose();
+        }
+    }
 
+    private static void draw(Minecraft mc, GuiGraphics g, int sw, int sh) {
         Font font = mc.font;
         List<String> names = ClientWheel.names;
         int n = names.size();
@@ -164,13 +175,13 @@ public final class BendingHud {
             g.fill(bx, ry + 1, bx + badgeW, ry + ROW_H - 2, BADGE);
             boolean isKey = i < 10 && ClientSetup.moveKeyLabel(i) != null;
             int badgeColor = isKey ? 0xFFE6E6E6 : 0xFF000000 | TEXT_FAINT;
-            g.drawString(font, badges[i], bx + (badgeW - font.width(badges[i])) / 2 + 1, ry + 2, badgeColor, false);
+            g.drawString(font, badges[i], bx + (badgeW - font.width(badges[i])) / 2 + 1, ry + 1, badgeColor, false);
 
             int nx = bx + badgeW + 4;
             int nameColor = color;
             if (cooling || !on) nameColor = Draw.mix(color, 0x505860, 0.6f);
             Component name = Component.literal(names.get(i)).withStyle(Style.EMPTY.withBold(selected));
-            g.drawString(font, name, nx, ry + 2, 0xFF000000 | nameColor, selected && !cooling && on);
+            g.drawString(font, name, nx, ry + 1, 0xFF000000 | nameColor, selected && !cooling && on);
 
             if (cooling) {
                 float frac = Math.min(1f, left / (float) cd[2]);
@@ -179,7 +190,7 @@ public final class BendingHud {
                 g.fill(nx, ry + ROW_H - 2, barX1, ry + ROW_H - 1, 0x40000000 | color);
                 g.fill(nx, ry + ROW_H - 2, nx + Math.max(1, Math.round(barW * frac)), ry + ROW_H - 1, 0xD0000000 | color);
                 String t = left >= 10_000 ? (left + 999) / 1000 + "s" : String.format(java.util.Locale.ROOT, "%.1fs", left / 1000f);
-                g.drawString(font, t, barX1 - font.width(t), ry + 2, 0xFF000000 | TEXT_DIM, false);
+                g.drawString(font, t, barX1 - font.width(t), ry + 1, 0xFF000000 | TEXT_DIM, false);
             }
         }
 
