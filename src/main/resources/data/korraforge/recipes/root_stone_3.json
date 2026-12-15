@@ -1,0 +1,23 @@
+{
+  "type": "korraforge:relic_upgrade",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "DND",
+    " D "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "N": {
+      "item": "korraforge:root_stone_2"
+    }
+  },
+  "result": {
+    "item": "korraforge:root_stone_3"
+  }
+}

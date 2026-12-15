@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#korraforge:spawns/riptide_raider",
+  "spawners": {
+    "type": "korraforge:riptide_raider",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

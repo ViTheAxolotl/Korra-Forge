@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "korraforge:grove_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 12,
+    "salt": 73114024
+  }
+}

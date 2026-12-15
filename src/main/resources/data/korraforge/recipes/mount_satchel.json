@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "LEL",
+  "LLL"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "L": {
+   "item": "minecraft:leather"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  }
+ },
+ "result": {
+  "item": "korraforge:mount_satchel"
+ }
+}

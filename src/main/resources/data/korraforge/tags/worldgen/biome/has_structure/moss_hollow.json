@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "korraforge:spirit_wilds",
+  "korraforge:mirror_lakes",
+  "korraforge:elder_woods",
+  "korraforge:lantern_grove"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "korraforge:water_bending_essence",
+    "korraforge:fire_bending_essence",
+    "korraforge:earth_bending_essence",
+    "korraforge:air_bending_essence"
+  ]
+}

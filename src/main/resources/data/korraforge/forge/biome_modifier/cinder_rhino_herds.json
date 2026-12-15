@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#korraforge:spawns/cinder_rhino_herds",
+  "spawners": {
+    "type": "korraforge:cinder_rhino",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
+  }
+}

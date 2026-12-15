@@ -1,0 +1,96 @@
+{
+ "feature": {
+  "type": "minecraft:block_column",
+  "config": {
+   "direction": "up",
+   "allowed_placement": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "minecraft:air"
+   },
+   "prioritize_tip": true,
+   "layers": [
+    {
+     "height": {
+      "type": "minecraft:uniform",
+      "value": {
+       "min_inclusive": 1,
+       "max_inclusive": 2
+      }
+     },
+     "provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+       "Name": "minecraft:calcite"
+      }
+     }
+    },
+    {
+     "height": {
+      "type": "minecraft:uniform",
+      "value": {
+       "min_inclusive": 2,
+       "max_inclusive": 6
+      }
+     },
+     "provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+       "Name": "minecraft:amethyst_block"
+      }
+     }
+    },
+    {
+     "height": 1,
+     "provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+       "Name": "minecraft:amethyst_cluster",
+       "Properties": {
+        "facing": "up",
+        "waterlogged": "false"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "placement": [
+  {
+   "type": "minecraft:count",
+   "count": {
+    "type": "minecraft:uniform",
+    "value": {
+     "min_inclusive": 0,
+     "max_inclusive": 3
+    }
+   }
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "minecraft:biome"
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:matching_blocks",
+    "offset": [
+     0,
+     -1,
+     0
+    ],
+    "blocks": [
+     "minecraft:calcite",
+     "minecraft:grass_block",
+     "minecraft:snow_block"
+    ]
+   }
+  }
+ ]
+}

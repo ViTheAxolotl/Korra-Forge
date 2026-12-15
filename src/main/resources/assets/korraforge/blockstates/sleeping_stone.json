@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "awake=false": {
+      "model": "korraforge:block/sleeping_stone"
+    },
+    "awake=true": {
+      "model": "korraforge:block/sleeping_stone_awake"
+    }
+  }
+}

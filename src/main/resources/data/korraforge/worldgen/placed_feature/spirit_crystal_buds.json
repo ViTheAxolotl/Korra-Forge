@@ -1,0 +1,90 @@
+{
+ "feature": {
+  "type": "minecraft:random_patch",
+  "config": {
+   "tries": 24,
+   "xz_spread": 6,
+   "y_spread": 2,
+   "feature": {
+    "feature": {
+     "type": "minecraft:simple_block",
+     "config": {
+      "to_place": {
+       "type": "minecraft:weighted_state_provider",
+       "entries": [
+        {
+         "weight": 3,
+         "data": {
+          "Name": "minecraft:small_amethyst_bud",
+          "Properties": {
+           "facing": "up",
+           "waterlogged": "false"
+          }
+         }
+        },
+        {
+         "weight": 2,
+         "data": {
+          "Name": "minecraft:medium_amethyst_bud",
+          "Properties": {
+           "facing": "up",
+           "waterlogged": "false"
+          }
+         }
+        },
+        {
+         "weight": 4,
+         "data": {
+          "Name": "minecraft:grass"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "placement": [
+     {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+       "type": "minecraft:all_of",
+       "predicates": [
+        {
+         "type": "minecraft:matching_blocks",
+         "blocks": "minecraft:air"
+        },
+        {
+         "type": "minecraft:matching_blocks",
+         "offset": [
+          0,
+          -1,
+          0
+         ],
+         "blocks": [
+          "minecraft:calcite",
+          "minecraft:grass_block"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "placement": [
+  {
+   "type": "minecraft:count",
+   "count": 3
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

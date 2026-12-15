@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lush_caves",
+    "minecraft:dripstone_caves",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "#minecraft:is_badlands"
+  ]
+}

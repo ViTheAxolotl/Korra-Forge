@@ -1,0 +1,334 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 4,
+    "max": 6
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:netherite_scrap",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:echo_shard",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:amethyst_shard",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:experience_bottle",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 6,
+        "max": 14
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:golden_apple",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:enchanted_golden_apple",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": 2,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:grandmaster_scroll",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "korraforge:roll_relic"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:master_scroll",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "korraforge:roll_relic"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:wind_charm_3",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "korraforge:roll_relic"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:tide_pearl_3",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "korraforge:roll_relic"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:ember_heart_3",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "korraforge:roll_relic"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:root_stone_3",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "korraforge:roll_relic"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:feather_ring",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:gale_bracelet",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:cloud_belt",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:sky_charm",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:ring_of_the_deep",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:current_bracelet",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:rain_sash",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:moon_charm",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:ring_of_embers",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:sun_bracelet",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:hearth_belt",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:phoenix_charm",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:ring_of_stone",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:miners_bracelet",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:deepsight_belt",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:tremor_charm",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:air_bending_essence",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:water_bending_essence",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:earth_bending_essence",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "korraforge:fire_bending_essence",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 8
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

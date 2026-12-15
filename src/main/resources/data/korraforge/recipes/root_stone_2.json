@@ -1,0 +1,23 @@
+{
+  "type": "korraforge:relic_upgrade",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "GNG",
+    " G "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "N": {
+      "item": "korraforge:root_stone_1"
+    }
+  },
+  "result": {
+    "item": "korraforge:root_stone_2"
+  }
+}

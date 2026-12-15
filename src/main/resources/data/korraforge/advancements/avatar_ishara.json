@@ -1,0 +1,19 @@
+{
+ "parent": "korraforge:spirit_realm",
+ "display": {
+  "icon": {
+   "item": "korraforge:fire_bending"
+  },
+  "title": "The Dawn Flame",
+  "description": "Defeat Avatar Ishara in the Spirit Realm. A new element is yours to choose.",
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "defeated": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

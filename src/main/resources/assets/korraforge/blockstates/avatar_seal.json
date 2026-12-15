@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "theme=air": {
+   "model": "korraforge:block/avatar_seal_air"
+  },
+  "theme=water": {
+   "model": "korraforge:block/avatar_seal_water"
+  },
+  "theme=earth": {
+   "model": "korraforge:block/avatar_seal_earth"
+  },
+  "theme=fire": {
+   "model": "korraforge:block/avatar_seal_fire"
+  }
+ }
+}

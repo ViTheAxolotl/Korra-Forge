@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A A",
+    "IXI",
+    "DDD"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "D": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "X": {
+      "item": "korraforge:sleeping_earth_totem"
+    }
+  },
+  "result": {
+    "item": "korraforge:earthshaker_totem"
+  }
+}

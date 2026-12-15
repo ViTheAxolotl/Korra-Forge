@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "gate=false,return=false": {
+   "model": "korraforge:block/spirit_rift"
+  },
+  "gate=false,return=true": {
+   "model": "korraforge:block/spirit_rift"
+  },
+  "gate=true,return=false": {
+   "model": "korraforge:block/spirit_gate"
+  },
+  "gate=true,return=true": {
+   "model": "korraforge:block/spirit_gate"
+  }
+ }
+}

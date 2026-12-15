@@ -1,0 +1,68 @@
+{
+ "name": "The Hanging Monastery",
+ "mode": "sky",
+ "size": [
+  81,
+  86,
+  192
+ ],
+ "ground": 1,
+ "tiles": [
+  {
+   "name": "korraforge:mega/air/t_0_0",
+   "x": 0,
+   "z": 0,
+   "w": 48,
+   "l": 48
+  },
+  {
+   "name": "korraforge:mega/air/t_0_1",
+   "x": 0,
+   "z": 48,
+   "w": 48,
+   "l": 48
+  },
+  {
+   "name": "korraforge:mega/air/t_0_2",
+   "x": 0,
+   "z": 96,
+   "w": 48,
+   "l": 48
+  },
+  {
+   "name": "korraforge:mega/air/t_0_3",
+   "x": 0,
+   "z": 144,
+   "w": 48,
+   "l": 48
+  },
+  {
+   "name": "korraforge:mega/air/t_1_0",
+   "x": 48,
+   "z": 0,
+   "w": 33,
+   "l": 48
+  },
+  {
+   "name": "korraforge:mega/air/t_1_1",
+   "x": 48,
+   "z": 48,
+   "w": 33,
+   "l": 48
+  },
+  {
+   "name": "korraforge:mega/air/t_1_2",
+   "x": 48,
+   "z": 96,
+   "w": 33,
+   "l": 48
+  },
+  {
+   "name": "korraforge:mega/air/t_1_3",
+   "x": 48,
+   "z": 144,
+   "w": 33,
+   "l": 48
+  }
+ ]
+}

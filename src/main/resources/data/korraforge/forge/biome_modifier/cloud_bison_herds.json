@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#korraforge:spawns/cloud_bison_herds",
+  "spawners": {
+    "type": "korraforge:cloud_bison",
+    "weight": 2,
+    "minCount": 2,
+    "maxCount": 3
+  }
+}

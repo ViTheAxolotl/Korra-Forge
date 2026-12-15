@@ -1,0 +1,14 @@
+{
+  "type": "korraforge:dungeon",
+  "biomes": "#korraforge:has_structure/grove_dungeon",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "folder": "ow/earth",
+  "mode": "deep",
+  "width": 106,
+  "height": 44,
+  "length": 176,
+  "ground": 0,
+  "fixed_y": -4
+}

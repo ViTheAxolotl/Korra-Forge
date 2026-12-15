@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "korraforge:block/boulder_launcher"
+    },
+    "facing=south": {
+      "model": "korraforge:block/boulder_launcher"
+    },
+    "facing=east": {
+      "model": "korraforge:block/boulder_launcher"
+    },
+    "facing=west": {
+      "model": "korraforge:block/boulder_launcher"
+    }
+  }
+}

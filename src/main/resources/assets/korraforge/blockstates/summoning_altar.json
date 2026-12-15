@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "theme=water": {
+      "model": "korraforge:block/summoning_altar_water"
+    },
+    "theme=fire": {
+      "model": "korraforge:block/summoning_altar_fire"
+    },
+    "theme=earth": {
+      "model": "korraforge:block/summoning_altar_earth"
+    },
+    "theme=air": {
+      "model": "korraforge:block/summoning_altar_air"
+    }
+  }
+}

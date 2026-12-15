@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "korraforge:block/brazier_side",
+    "bottom": "korraforge:block/brazier_side",
+    "top": "korraforge:block/brazier_top_lit"
+  }
+}

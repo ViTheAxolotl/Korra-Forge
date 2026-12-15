@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "korraforge:spirit_wilds",
+  "korraforge:fog_barrens",
+  "korraforge:crystal_steppes",
+  "korraforge:lantern_grove",
+  "korraforge:elder_woods",
+  "korraforge:mirror_lakes"
+ ]
+}

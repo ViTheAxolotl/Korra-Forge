@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "korraforge:block/spirit_anvil"
+    },
+    "facing=west": {
+      "model": "korraforge:block/spirit_anvil",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "korraforge:block/spirit_anvil",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "korraforge:block/spirit_anvil",
+      "y": 270
+    }
+  }
+}

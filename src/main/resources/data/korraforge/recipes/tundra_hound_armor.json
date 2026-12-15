@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  D",
+    "EED",
+    "EEE"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "korraforge:water_bending_essence"
+    }
+  },
+  "result": {
+    "item": "korraforge:tundra_hound_armor",
+    "count": 1
+  }
+}

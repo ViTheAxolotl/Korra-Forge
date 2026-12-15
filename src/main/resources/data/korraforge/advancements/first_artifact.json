@@ -1,0 +1,35 @@
+{
+ "parent": "korraforge:root",
+ "display": {
+  "icon": {
+   "item": "korraforge:incomplete_air_glider"
+  },
+  "title": "A Piece of the Past",
+  "description": "Claim a guardian's artifact. Your Bending Guide has new pages.",
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "artifact": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "korraforge:air_glider",
+       "korraforge:incomplete_air_glider",
+       "korraforge:tide_gourd",
+       "korraforge:cracked_tide_gourd",
+       "korraforge:sun_gauntlets",
+       "korraforge:smoldering_sun_gauntlets",
+       "korraforge:earthshaker_totem",
+       "korraforge:sleeping_earth_totem"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

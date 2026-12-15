@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "puzzle=sequence": {
+      "model": "korraforge:block/puzzle_controller"
+    },
+    "puzzle=levers": {
+      "model": "korraforge:block/puzzle_controller"
+    },
+    "puzzle=fountains": {
+      "model": "korraforge:block/puzzle_controller"
+    },
+    "puzzle=collapse": {
+      "model": "korraforge:block/puzzle_controller"
+    },
+    "puzzle=vanes": {
+      "model": "korraforge:block/puzzle_controller"
+    },
+    "puzzle=tide": {
+      "model": "korraforge:block/puzzle_controller"
+    },
+    "puzzle=plates": {
+      "model": "korraforge:block/puzzle_controller"
+    },
+    "puzzle=slag": {
+      "model": "korraforge:block/puzzle_controller"
+    }
+  }
+}

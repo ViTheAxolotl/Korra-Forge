@@ -1,0 +1,13 @@
+{
+  "type": "korraforge:dungeon",
+  "biomes": "#korraforge:has_structure/icy_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "folder": "ow/water",
+  "mode": "sunk",
+  "width": 106,
+  "height": 90,
+  "length": 176,
+  "ground": 44
+}

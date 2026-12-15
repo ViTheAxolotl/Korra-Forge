@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "korraforge:block/weather_vane_side",
+    "down": "korraforge:block/weather_vane_side",
+    "up": "korraforge:block/weather_vane_top",
+    "north": "korraforge:block/weather_vane_side",
+    "south": "korraforge:block/weather_vane_side",
+    "east": "korraforge:block/weather_vane_side",
+    "west": "korraforge:block/weather_vane_side"
+  }
+}

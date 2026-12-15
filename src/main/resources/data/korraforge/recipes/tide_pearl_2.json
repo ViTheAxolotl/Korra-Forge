@@ -1,0 +1,23 @@
+{
+  "type": "korraforge:relic_upgrade",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "GNG",
+    " G "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "N": {
+      "item": "korraforge:tide_pearl_1"
+    }
+  },
+  "result": {
+    "item": "korraforge:tide_pearl_2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "fallback": "korraforge:magma_dungeon/boss",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "korraforge:magma_dungeon/brazier_hall_s2",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "korraforge:magma_dungeon/fire_vent_bridge_s2",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

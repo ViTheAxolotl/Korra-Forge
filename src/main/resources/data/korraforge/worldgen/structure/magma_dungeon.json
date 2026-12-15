@@ -1,0 +1,14 @@
+{
+  "type": "korraforge:dungeon",
+  "biomes": "#korraforge:has_structure/magma_dungeon",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "folder": "ow/fire",
+  "mode": "deep",
+  "width": 106,
+  "height": 44,
+  "length": 190,
+  "ground": 0,
+  "fixed_y": 26
+}

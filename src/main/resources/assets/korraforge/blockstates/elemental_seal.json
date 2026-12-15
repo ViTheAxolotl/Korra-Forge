@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "open=true,puzzle=true,theme=water": {
+      "model": "korraforge:block/elemental_seal_water"
+    },
+    "open=true,puzzle=false,theme=water": {
+      "model": "korraforge:block/elemental_seal_water"
+    },
+    "open=false,puzzle=true,theme=water": {
+      "model": "korraforge:block/elemental_seal_water"
+    },
+    "open=false,puzzle=false,theme=water": {
+      "model": "korraforge:block/elemental_seal_water"
+    },
+    "open=true,puzzle=true,theme=fire": {
+      "model": "korraforge:block/elemental_seal_fire"
+    },
+    "open=true,puzzle=false,theme=fire": {
+      "model": "korraforge:block/elemental_seal_fire"
+    },
+    "open=false,puzzle=true,theme=fire": {
+      "model": "korraforge:block/elemental_seal_fire"
+    },
+    "open=false,puzzle=false,theme=fire": {
+      "model": "korraforge:block/elemental_seal_fire"
+    },
+    "open=true,puzzle=true,theme=earth": {
+      "model": "korraforge:block/elemental_seal_earth"
+    },
+    "open=true,puzzle=false,theme=earth": {
+      "model": "korraforge:block/elemental_seal_earth"
+    },
+    "open=false,puzzle=true,theme=earth": {
+      "model": "korraforge:block/elemental_seal_earth"
+    },
+    "open=false,puzzle=false,theme=earth": {
+      "model": "korraforge:block/elemental_seal_earth"
+    },
+    "open=true,puzzle=true,theme=air": {
+      "model": "korraforge:block/elemental_seal_air"
+    },
+    "open=true,puzzle=false,theme=air": {
+      "model": "korraforge:block/elemental_seal_air"
+    },
+    "open=false,puzzle=true,theme=air": {
+      "model": "korraforge:block/elemental_seal_air"
+    },
+    "open=false,puzzle=false,theme=air": {
+      "model": "korraforge:block/elemental_seal_air"
+    }
+  }
+}

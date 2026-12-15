@@ -1,0 +1,16 @@
+{
+  "type": "korraforge:dungeon",
+  "biomes": "#korraforge:has_structure/air_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "folder": "ow/air",
+  "mode": "sky",
+  "width": 106,
+  "height": 86,
+  "length": 176,
+  "ground": 1,
+  "anchor_x": 40,
+  "anchor_z": 170,
+  "footing": "minecraft:calcite"
+}

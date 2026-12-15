@@ -1,0 +1,22 @@
+{
+ "parent": "korraforge:first_artifact",
+ "display": {
+  "icon": {
+   "item": "korraforge:spirit_pedestal"
+  },
+  "title": "Beyond the Veil",
+  "description": "Enter the Spirit Realm. Your Bending Guide has new pages.",
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "entered": {
+   "trigger": "minecraft:changed_dimension",
+   "conditions": {
+    "to": "korraforge:spirit_realm"
+   }
+  }
+ }
+}

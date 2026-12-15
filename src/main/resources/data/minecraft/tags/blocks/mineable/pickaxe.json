@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "korraforge:spirit_anvil",
+  "korraforge:spirit_pedestal",
+  "korraforge:spirit_stone"
+ ]
+}

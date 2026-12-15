@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#korraforge:spawns/tundra_hound_herds",
+  "spawners": {
+    "type": "korraforge:tundra_hound",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

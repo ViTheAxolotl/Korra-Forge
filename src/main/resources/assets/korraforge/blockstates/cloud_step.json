@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "faded=false,steady=false": {
+      "model": "korraforge:block/cloud_step"
+    },
+    "faded=false,steady=true": {
+      "model": "korraforge:block/cloud_step_steady"
+    },
+    "faded=true,steady=false": {
+      "model": "minecraft:block/air"
+    },
+    "faded=true,steady=true": {
+      "model": "minecraft:block/air"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#korraforge:spawns/burrow_badger_herds",
+  "spawners": {
+    "type": "korraforge:burrow_badger",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

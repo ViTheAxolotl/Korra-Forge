@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:basalt_deltas",
+    "minecraft:crimson_forest",
+    "minecraft:nether_wastes",
+    "#minecraft:is_badlands"
+  ]
+}

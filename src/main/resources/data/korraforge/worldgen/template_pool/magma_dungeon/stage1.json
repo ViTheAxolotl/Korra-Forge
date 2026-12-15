@@ -1,0 +1,23 @@
+{
+  "fallback": "korraforge:magma_dungeon/boss",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "korraforge:magma_dungeon/zealot_barracks_s1",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "korraforge:magma_dungeon/magma_halls_s1",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

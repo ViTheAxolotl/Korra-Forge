@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  D",
+    "EED",
+    "EEE"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "korraforge:earth_bending_essence"
+    }
+  },
+  "result": {
+    "item": "korraforge:burrow_badger_armor",
+    "count": 1
+  }
+}

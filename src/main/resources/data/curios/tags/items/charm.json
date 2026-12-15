@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "korraforge:moon_charm",
+    "korraforge:phoenix_charm",
+    "korraforge:tremor_charm",
+    "korraforge:sky_charm"
+  ]
+}

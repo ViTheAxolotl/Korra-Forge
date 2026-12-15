@@ -1,0 +1,23 @@
+{
+  "type": "korraforge:relic_upgrade",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "DND",
+    " D "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "N": {
+      "item": "korraforge:wind_charm_2"
+    }
+  },
+  "result": {
+    "item": "korraforge:wind_charm_3"
+  }
+}

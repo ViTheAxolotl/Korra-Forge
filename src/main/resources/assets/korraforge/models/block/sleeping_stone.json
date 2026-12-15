@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "korraforge:block/sleeping_stone"
+  },
+  "render_type": "minecraft:translucent"
+}

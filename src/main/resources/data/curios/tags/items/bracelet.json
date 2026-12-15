@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "korraforge:current_bracelet",
+    "korraforge:sun_bracelet",
+    "korraforge:miners_bracelet",
+    "korraforge:gale_bracelet"
+  ]
+}

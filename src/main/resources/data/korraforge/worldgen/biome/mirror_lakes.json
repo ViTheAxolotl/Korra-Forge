@@ -1,0 +1,89 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.7,
+ "downfall": 0.5,
+ "effects": {
+  "sky_color": 3416686,
+  "fog_color": 6969000,
+  "water_color": 13164799,
+  "water_fog_color": 4872858,
+  "grass_color": 6738112,
+  "foliage_color": 10531071,
+  "particle": {
+   "options": {
+    "type": "minecraft:glow"
+   },
+   "probability": 0.003
+  }
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "korraforge:hollow_shade",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "korraforge:mirror_bender",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 1
+   }
+  ],
+  "creature": [
+   {
+    "type": "korraforge:lantern_wisp",
+    "weight": 12,
+    "minCount": 1,
+    "maxCount": 3
+   }
+  ],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": {
+  "air": [
+   "minecraft:cave",
+   "minecraft:cave_extra_underground",
+   "minecraft:canyon"
+  ]
+ },
+ "features": [
+  [],
+  [],
+  [
+   "korraforge:spirit_geode"
+  ],
+  [],
+  [],
+  [],
+  [
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_gold",
+   "minecraft:ore_redstone",
+   "minecraft:ore_diamond",
+   "minecraft:ore_lapis",
+   "minecraft:ore_copper"
+  ],
+  [],
+  [
+   "minecraft:spring_water"
+  ],
+  [
+   "korraforge:spirit_sparse_trees",
+   "korraforge:spirit_grass"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "creature_spawn_probability": 0.08
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "FXE",
+    " A "
+  ],
+  "key": {
+    "W": {
+      "item": "korraforge:water_bending_essence"
+    },
+    "F": {
+      "item": "korraforge:fire_bending_essence"
+    },
+    "E": {
+      "item": "korraforge:earth_bending_essence"
+    },
+    "A": {
+      "item": "korraforge:air_bending_essence"
+    },
+    "X": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "item": "korraforge:spirit_anvil"
+  }
+}

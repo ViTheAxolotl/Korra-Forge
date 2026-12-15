@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "korraforge:block/cloud_step"
+  },
+  "render_type": "minecraft:translucent"
+}

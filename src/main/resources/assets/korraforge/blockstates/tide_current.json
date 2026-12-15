@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "korraforge:block/tide_current"
+    },
+    "facing=south": {
+      "model": "korraforge:block/tide_current"
+    },
+    "facing=east": {
+      "model": "korraforge:block/tide_current"
+    },
+    "facing=west": {
+      "model": "korraforge:block/tide_current"
+    }
+  }
+}

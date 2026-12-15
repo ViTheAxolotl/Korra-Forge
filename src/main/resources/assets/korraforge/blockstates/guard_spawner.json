@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "theme=water": {
+      "model": "korraforge:block/guard_spawner_water"
+    },
+    "theme=fire": {
+      "model": "korraforge:block/guard_spawner_fire"
+    },
+    "theme=earth": {
+      "model": "korraforge:block/guard_spawner_earth"
+    },
+    "theme=air": {
+      "model": "korraforge:block/guard_spawner_air"
+    }
+  }
+}

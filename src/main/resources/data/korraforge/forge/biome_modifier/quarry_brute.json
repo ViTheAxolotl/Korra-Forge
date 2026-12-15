@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#korraforge:spawns/quarry_brute",
+  "spawners": {
+    "type": "korraforge:quarry_brute",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

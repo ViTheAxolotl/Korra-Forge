@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "korraforge:block/brazier"
+    },
+    "lit=true": {
+      "model": "korraforge:block/brazier_lit"
+    }
+  }
+}
