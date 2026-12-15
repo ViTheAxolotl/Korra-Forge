@@ -58,10 +58,12 @@ public final class BendingHud {
 
     // ---- look ----
 
-    /** The board is drawn at this size of the normal GUI scale, so it doesn't crowd the screen. */
-    private static final float SCALE = 0.75f;
-    private static final int ROW_H = 11;
-    private static final int PAD = 4;
+    /**
+     * Drawn at the normal GUI scale: Minecraft's pixel font only stays crisp at whole pixels, so the board is kept small
+     * by a compact layout rather than by shrinking it.
+     */
+    private static final int ROW_H = 10;
+    private static final int PAD = 3;
     private static final int MARGIN = 4;
     private static final int BG = 0xB80C1118;
     private static final int ROW_SELECTED = 0x38FFFFFF;
@@ -77,13 +79,7 @@ public final class BendingHud {
         }
         if (!show || ClientWheel.element.isEmpty() || mc.options.hideGui || mc.options.renderDebug) return;
         if (mc.screen instanceof WheelScreen) return;   // the wheel shows the same moves, bigger
-        g.pose().pushPose();
-        g.pose().scale(SCALE, SCALE, 1);
-        try {
-            draw(mc, g, Math.round(sw / SCALE), Math.round(sh / SCALE));
-        } finally {
-            g.pose().popPose();
-        }
+        draw(mc, g, sw, sh);
     }
 
     private static void draw(Minecraft mc, GuiGraphics g, int sw, int sh) {
@@ -112,15 +108,15 @@ public final class BendingHud {
         }
 
         // Rows and columns: as many rows as fit on screen, then another column.
-        int headerH = 14;
-        int footerH = footer.isEmpty() ? 0 : 4 + footer.size() * 10;
+        int headerH = 12;
+        int footerH = footer.isEmpty() ? 0 : 3 + footer.size() * 9;
         int maxRows = Math.max(4, (sh - 2 * MARGIN - 2 * PAD - headerH - footerH) / ROW_H);
         int shown = Math.max(1, n);
         int cols = (shown + maxRows - 1) / maxRows;
         int rows = (shown + cols - 1) / cols;
 
         String[] badges = new String[n];
-        int badgeW = font.width("00");
+        int badgeW = font.width("00") - 2;
         int nameW = 0;
         for (int i = 0; i < n; i++) {
             String key = i < 10 ? ClientSetup.moveKeyLabel(i) : null;
@@ -128,12 +124,12 @@ public final class BendingHud {
             badgeW = Math.max(badgeW, font.width(badges[i]));
             nameW = Math.max(nameW, font.width(Component.literal(names.get(i)).withStyle(Style.EMPTY.withBold(true))));
         }
-        badgeW += 4;
-        int timerW = font.width("00.0s");
-        int colW = 3 + badgeW + 4 + Math.max(nameW, 40) + 6 + timerW + 2;
+        badgeW += 2;
+        int timerW = font.width("0.0s");
+        int colW = 3 + badgeW + 3 + Math.max(nameW, 40) + 4 + timerW + 1;
         if (n == 0) colW = font.width("Your wheel is empty") + 8;
 
-        int width = cols * colW + (cols - 1) * 4;
+        int width = cols * colW + (cols - 1) * 3;
         width = Math.max(width, font.width(title) + 12 + font.width(count));
         for (Component c : footer) width = Math.max(width, font.width(c));
         width += 2 * PAD;
@@ -152,7 +148,7 @@ public final class BendingHud {
         g.fill(tx, ty + 2, tx + 4, ty + 6, dot);
         g.drawString(font, title, tx + 7, ty, 0xFF000000 | accent, false);
         g.drawString(font, count, x1 - PAD - font.width(count), ty, 0xFF000000 | TEXT_FAINT, false);
-        g.fill(tx, ty + 11, x1 - PAD, ty + 12, 0x30FFFFFF);
+        g.fill(tx, ty + 9, x1 - PAD, ty + 10, 0x30FFFFFF);
 
         int listY = ty + headerH;
         if (n == 0) {
@@ -160,7 +156,7 @@ public final class BendingHud {
         }
         for (int i = 0; i < n; i++) {
             int col = i / rows, row = i % rows;
-            int rx = tx + col * (colW + 4), ry = listY + row * ROW_H;
+            int rx = tx + col * (colW + 3), ry = listY + row * ROW_H;
             int color = i < ClientWheel.colors.size() ? ClientWheel.colors.get(i) & 0xFFFFFF : 0xFFFFFF;
             boolean selected = i == ClientWheel.selected;
             long[] cd = COOLDOWNS.get(names.get(i));
@@ -171,13 +167,13 @@ public final class BendingHud {
             // The element's colour as a strip on the left: solid for the selected move.
             g.fill(rx, ry, rx + (selected ? 2 : 1), ry + ROW_H - 1, (selected ? 0xFF000000 : 0x90000000) | color);
 
-            int bx = rx + 4;
-            g.fill(bx, ry + 1, bx + badgeW, ry + ROW_H - 2, BADGE);
+            int bx = rx + 3;
+            g.fill(bx, ry, bx + badgeW, ry + ROW_H - 1, BADGE);
             boolean isKey = i < 10 && ClientSetup.moveKeyLabel(i) != null;
             int badgeColor = isKey ? 0xFFE6E6E6 : 0xFF000000 | TEXT_FAINT;
             g.drawString(font, badges[i], bx + (badgeW - font.width(badges[i])) / 2 + 1, ry + 1, badgeColor, false);
 
-            int nx = bx + badgeW + 4;
+            int nx = bx + badgeW + 3;
             int nameColor = color;
             if (cooling || !on) nameColor = Draw.mix(color, 0x505860, 0.6f);
             Component name = Component.literal(names.get(i)).withStyle(Style.EMPTY.withBold(selected));
@@ -185,22 +181,22 @@ public final class BendingHud {
 
             if (cooling) {
                 float frac = Math.min(1f, left / (float) cd[2]);
-                int barX1 = rx + colW - 2;
+                int barX1 = rx + colW - 1;
                 int barW = barX1 - nx;
-                g.fill(nx, ry + ROW_H - 2, barX1, ry + ROW_H - 1, 0x40000000 | color);
-                g.fill(nx, ry + ROW_H - 2, nx + Math.max(1, Math.round(barW * frac)), ry + ROW_H - 1, 0xD0000000 | color);
-                String t = left >= 10_000 ? (left + 999) / 1000 + "s" : String.format(java.util.Locale.ROOT, "%.1fs", left / 1000f);
+                g.fill(nx, ry + ROW_H - 1, barX1, ry + ROW_H, 0x40000000 | color);
+                g.fill(nx, ry + ROW_H - 1, nx + Math.max(1, Math.round(barW * frac)), ry + ROW_H, 0xD0000000 | color);
+                String t = left >= 9_950 ? (left + 999) / 1000 + "s" : String.format(java.util.Locale.ROOT, "%.1fs", left / 1000f);
                 g.drawString(font, t, barX1 - font.width(t), ry + 1, 0xFF000000 | TEXT_DIM, false);
             }
         }
 
         if (!footer.isEmpty()) {
-            int fy = listY + rows * ROW_H + 2;
+            int fy = listY + rows * ROW_H + 1;
             g.fill(tx, fy, x1 - PAD, fy + 1, 0x30FFFFFF);
-            fy += 4;
+            fy += 3;
             for (Component c : footer) {
                 g.drawString(font, c, tx, fy, 0xFFFFFFFF, false);
-                fy += 10;
+                fy += 9;
             }
         }
     }
@@ -209,7 +205,7 @@ public final class BendingHud {
         var c = Component.literal(key1).withStyle(ChatFormatting.WHITE)
                 .append(Component.literal(" " + what1).withStyle(ChatFormatting.DARK_GRAY));
         if (key2 != null) {
-            c.append(Component.literal("   " + key2).withStyle(ChatFormatting.WHITE))
+            c.append(Component.literal("  " + key2).withStyle(ChatFormatting.WHITE))
                     .append(Component.literal(" " + what2).withStyle(ChatFormatting.DARK_GRAY));
         }
         return c;
