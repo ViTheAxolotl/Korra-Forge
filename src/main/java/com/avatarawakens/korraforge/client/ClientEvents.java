@@ -69,6 +69,9 @@ public final class ClientEvents {
         Network.CHANNEL.sendToServer(new Network.SelectMove(next));
     }
 
+    private static java.util.List<String> lastKeys;
+    private static Object lastKeysPlayer;
+
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
@@ -85,6 +88,29 @@ public final class ClientEvents {
         if (mc.player != null && (mc.screen instanceof WheelScreen || mc.screen instanceof MenuScreenBase) && mc.player.isInWater()) {
             var v = mc.player.getDeltaMovement();
             if (v.y < 0.02) mc.player.setDeltaMovement(v.x * 0.5, 0.02, v.z * 0.5);
+        }
+        // 2.18.9: tell the server which Move 1-10 keys are set, for the bending board on the right (once a second,
+        // only when they change or you join a world).
+        if (mc.player != null && mc.getConnection() != null && mc.player.tickCount % 20 == 0) {
+            java.util.List<String> labels = new java.util.ArrayList<>();
+            for (int i = 0; i < ClientSetup.MOVE_KEYS.length; i++) {
+                String l = ClientSetup.moveKeyLabel(i);
+                labels.add(l == null ? "" : (l.length() > 12 ? l.substring(0, 12) : l));
+            }
+            if (mc.player != lastKeysPlayer || !labels.equals(lastKeys)) {
+                lastKeys = labels;
+                lastKeysPlayer = mc.player;
+                Network.CHANNEL.sendToServer(new Network.MoveKeys(labels));
+            }
+        }
+        // 2.18.8: the Move 1-10 keys pick that wheel slot straight away.
+        for (int i = 0; i < ClientSetup.MOVE_KEYS.length; i++) {
+            while (ClientSetup.MOVE_KEYS[i].consumeClick()) {
+                if (mc.player != null && mc.screen == null && i < ClientWheel.names.size() && i != ClientWheel.selected) {
+                    ClientWheel.selected = i;
+                    Network.CHANNEL.sendToServer(new Network.SelectMove(i));
+                }
+            }
         }
         while (ClientSetup.WHEEL_KEY.consumeClick()) {
             // Handled in onKey (which can see Shift and Ctrl).

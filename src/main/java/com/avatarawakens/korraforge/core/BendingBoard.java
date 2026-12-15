@@ -26,6 +26,12 @@ public final class BendingBoard {
     private static final Scoreboard DUMMY = new Scoreboard();
 
     private static final Map<UUID, String[]> SHOWN = new HashMap<>();
+    /** 2.18.9: each player's Move 1-10 key labels (from their game), shown after the move's name. */
+    private static final Map<UUID, java.util.List<String>> KEYS = new HashMap<>();
+
+    public static void setKeys(ServerPlayer player, java.util.List<String> labels) {
+        KEYS.put(player.getUUID(), labels);
+    }
 
     private BendingBoard() {}
 
@@ -59,7 +65,10 @@ public final class BendingBoard {
         if (wheel.isEmpty()) {
             want[0] = ChatFormatting.DARK_GRAY + "-- Wheel is empty --" + "\u00a7a";
         } else {
-            for (int i = 0; i < wheel.size() && i < BendingPlayer.WHEEL_SIZE; i++) want[i] = line(bp, wheel.get(i), i, i == bp.getSelected(), held);
+            java.util.List<String> keys = KEYS.getOrDefault(id, java.util.List.of());
+            for (int i = 0; i < wheel.size() && i < BendingPlayer.WHEEL_SIZE; i++) {
+                want[i] = line(bp, wheel.get(i), i, i == bp.getSelected(), held, i < keys.size() ? keys.get(i) : "");
+            }
         }
         hints(bp, held, want);
         // The sidebar shows at most 15 lines: the wheel's moves score highest, so the hints underneath are the
@@ -101,7 +110,7 @@ public final class BendingBoard {
 
     private static final String CODES = "0123456789abcdef";
 
-    private static String line(BendingPlayer bp, String move, int index, boolean selected, boolean held) {
+    private static String line(BendingPlayer bp, String move, int index, boolean selected, boolean held, String key) {
         StringBuilder sb = new StringBuilder();
         if (selected) sb.append(held ? ChatFormatting.WHITE : ChatFormatting.GRAY).append("> ");
         Ability a = Abilities.get(move);
@@ -113,6 +122,7 @@ public final class BendingBoard {
             if (bp.isOnCooldown(a.name)) sb.append(ChatFormatting.STRIKETHROUGH);
             sb.append(a.name);
         }
+        if (key != null && !key.isEmpty()) sb.append(ChatFormatting.RESET).append(ChatFormatting.DARK_GRAY).append(" [").append(key).append("]");
         // An invisible colour code at the end keeps every line unique.
         sb.append('\u00a7').append(CODES.charAt(index % 16));
         return sb.toString();
@@ -127,10 +137,12 @@ public final class BendingBoard {
     /** Forget a player's board without sending anything (they are logging out). */
     public static void forget(ServerPlayer player) {
         SHOWN.remove(player.getUUID());
+        KEYS.remove(player.getUUID());
     }
 
     public static void clear() {
         SHOWN.clear();
+        KEYS.clear();
     }
 
     private static void send(ServerPlayer player, Packet<?> packet) {
