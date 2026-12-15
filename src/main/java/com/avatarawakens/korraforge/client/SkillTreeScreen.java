@@ -282,6 +282,18 @@ public class SkillTreeScreen extends MenuScreenBase {
         if (icon != null) g.renderItem(new ItemStack(icon), -8, -8);
         else if (n.isMove()) g.drawString(font, n.move.substring(0, Math.min(2, n.move.length())), -6, -4, TEXT, false);
         g.pose().popPose();
+        // 2.18.8: the Move 1-10 key for this move, in the corner of its bubble (nothing when it has none).
+        String key = owned && n.isMove() ? ClientSetup.moveKeyLabel(n.move) : null;
+        if (key != null) {
+            float h = moveHalf(n);
+            int kw = font.width(key);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 300);
+            int kx = (int) (x + h) - kw - 1, ky = (int) (y + h) - 8;
+            g.fill(kx - 2, ky - 1, kx + kw + 1, ky + 9, 0xD0101418);
+            g.drawString(font, key, kx, ky, 0xFFF0C050, false);
+            g.pose().popPose();
+        }
         if (!owned) {
             // Not unlocked yet: dim the icon (darker when it can't be reached yet), in the bubble's own shape so
             // nothing pokes past a round border.
@@ -308,7 +320,10 @@ public class SkillTreeScreen extends MenuScreenBase {
         } else if (n.isMove()) {
             out.add(Component.literal(tc(rank > 0 ? rankText(rank, n) : "Locked")).withStyle(s -> s.withColor(rank > 0 ? 0x9AB0BC : 0xFF6B6B)));
             if (n.capstone) out.add(Component.literal(tc("Capstone")).withStyle(s -> s.withColor(0xF0C050)));
-            if (rank > 0 && ClientMenu.onWheel(n.move)) out.add(Component.literal(tc("On your move wheel")).withStyle(s -> s.withColor(0x4FA8D8)));
+            if (rank > 0 && ClientMenu.onWheel(n.move)) {
+                String key = ClientSetup.moveKeyLabel(n.move);
+                out.add(Component.literal(tc("On your move wheel") + (key == null ? "" : " (Key: " + key + ")")).withStyle(s -> s.withColor(0x4FA8D8)));
+            }
         } else {
             out.add(Component.literal(tc(n.boost.perRank + " per rank (" + rank + " / " + n.maxRank + ")")).withStyle(s -> s.withColor(0x9AB0BC)));
         }

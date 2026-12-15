@@ -306,5 +306,15 @@
  "item.korraforge.move_smokestep": "Smoke Step",
  "item.korraforge.soul_thread": "Soul Thread",
  "key.korraforge.quick_swap": "Quick Swap Move (hold + scroll)",
- "item.korraforge.benders_pouch": "Bender's Pouch"
+ "item.korraforge.benders_pouch": "Bender's Pouch",
+ "key.korraforge.move_1": "Move 1 (wheel slot)",
+ "key.korraforge.move_2": "Move 2 (wheel slot)",
+ "key.korraforge.move_3": "Move 3 (wheel slot)",
+ "key.korraforge.move_4": "Move 4 (wheel slot)",
+ "key.korraforge.move_5": "Move 5 (wheel slot)",
+ "key.korraforge.move_6": "Move 6 (wheel slot)",
+ "key.korraforge.move_7": "Move 7 (wheel slot)",
+ "key.korraforge.move_8": "Move 8 (wheel slot)",
+ "key.korraforge.move_9": "Move 9 (wheel slot)",
+ "key.korraforge.move_10": "Move 10 (wheel slot)"
 }

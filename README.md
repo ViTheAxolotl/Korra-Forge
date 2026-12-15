@@ -23,14 +23,14 @@ The license is included as `LICENSE-ProjectKorra.txt` and is packed into the mod
    ```
 
    The first build downloads Minecraft and Forge, so it takes a few minutes.
-5. **Get the jar** from `build\libs\korraforge-2.18.7.jar`.
+5. **Get the jar** from `build\libs\korraforge-2.18.9.jar`.
 
 If the build fails, copy everything from the first line that says `error:` down and send it to me.
 
 ## Installing on the server
 
 1. Switch the server from Arclight back to a normal Forge 1.20.1 server (47.4.x), using the same mods folder.
-2. Put `korraforge-2.18.7.jar` in the server's `mods` folder **and** in the Technic client pack's `mods` folder.
+2. Put `korraforge-2.18.9.jar` in the server's `mods` folder **and** in the Technic client pack's `mods` folder.
    The versions must match: players with a different version (or none) can't join.
 3. ProjectKorra's Spigot plugins (`plugins` folder) are no longer used.
 
@@ -1361,3 +1361,9 @@ With a Tide Gourd carried or worn, waterbending and Healing Waters now draw from
 
 ## Lost soulbound items come back (2.18.7)
 When a death was cancelled after soulbinding had already set your bound items aside for the respawn (the Phoenix Charm before 2.18.6), they stayed set aside: they only came back on your next login or real death. Now, once a second, any soulbound items set aside while you're alive are given straight back (into your inventory, or dropped at your feet if it's full).
+
+## Move 1-10 keys (2.18.8)
+Ten new keybinds under Korra Forge in Controls, "Move 1 (wheel slot)" to "Move 10 (wheel slot)", jump straight to that slot of your move wheel. They start unbound. Once one is set, its key shows just outside that slot on the move wheel (in game and on the Arrange Your Wheel page), in the corner of that move's bubble in the Skill Tree, and in its tooltip ("On Your Move Wheel (Key: G)"). Unset keys show nothing. Long key names are shortened (Left Shift = LShift, Keypad 1 = Num1, mouse Button 4 = M4).
+
+## Move keys on the bending board (2.18.9)
+The Move 1-10 keys now also show on the bending board (the sidebar on the right while playing): a set key appears after the move's name in dark gray, like "Water Spout [G]". Unset keys show nothing. Keybinds live on your own game, so it sends the labels to the server when you join a world and whenever you change them (new `Network.MoveKeys` message).

@@ -82,6 +82,8 @@ public final class Network {
         CHANNEL.messageBuilder(com.avatarawakens.korraforge.team.TeamNetwork.TeamAction.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(com.avatarawakens.korraforge.team.TeamNetwork.TeamAction::encode).decoder(com.avatarawakens.korraforge.team.TeamNetwork.TeamAction::decode)
                 .consumerMainThread(com.avatarawakens.korraforge.team.TeamNetwork.TeamAction::handle).add();
+        CHANNEL.messageBuilder(MoveKeys.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(MoveKeys::encode).decoder(MoveKeys::decode).consumerMainThread(MoveKeys::handle).add();
     }
 
     // ---- server side ----
@@ -161,6 +163,30 @@ public final class Network {
             if (a != null) player.displayClientMessage(Component.literal(a.name).withStyle(a.color(), ChatFormatting.BOLD), true);
             BendingBoard.update(player, bp);
             syncWheel(player, false);
+        }
+    }
+
+    /** 2.18.9: the client's Move 1-10 keys (short labels, "" for none), for the bending board. */
+    public record MoveKeys(List<String> labels) {
+        public void encode(FriendlyByteBuf buf) {
+            buf.writeVarInt(labels.size());
+            for (String l : labels) buf.writeUtf(l, 16);
+        }
+
+        public static MoveKeys decode(FriendlyByteBuf buf) {
+            int n = Math.min(buf.readVarInt(), 10);
+            List<String> out = new ArrayList<>();
+            for (int i = 0; i < n; i++) out.add(buf.readUtf(16));
+            return new MoveKeys(out);
+        }
+
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer player = ctx.get().getSender();
+            if (player == null) return;
+            List<String> clean = new ArrayList<>();
+            for (String l : labels) clean.add(l.replace("\u00a7", "").trim());
+            BendingBoard.setKeys(player, clean);
+            BendingBoard.update(player, BendingData.get(player));
         }
     }
 

@@ -20,6 +20,32 @@ public final class ClientSetup {
     public static final KeyMapping QUICK_SWAP_KEY = new KeyMapping("key.korraforge.quick_swap", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_CONTROL, "key.categories.korraforge");
 
+    /** 2.18.8: ten keys that jump straight to wheel slots 1-10. Unbound until the player sets them in Controls. */
+    public static final KeyMapping[] MOVE_KEYS = new KeyMapping[10];
+
+    static {
+        for (int i = 0; i < MOVE_KEYS.length; i++) {
+            MOVE_KEYS[i] = new KeyMapping("key.korraforge.move_" + (i + 1), KeyConflictContext.IN_GAME,
+                    InputConstants.UNKNOWN, "key.categories.korraforge");
+        }
+    }
+
+    /** The key set for wheel slot i (0-9), shortened for small labels, or null if it has none. */
+    public static String moveKeyLabel(int i) {
+        if (i < 0 || i >= MOVE_KEYS.length || MOVE_KEYS[i].isUnbound()) return null;
+        String s = MOVE_KEYS[i].getTranslatedKeyMessage().getString();
+        s = s.replace("Left ", "L").replace("Right ", "R").replace("Keypad ", "Num").replace("Button ", "M");
+        return s.isEmpty() ? null : s;
+    }
+
+    /** The key label for this move, if it sits in one of the first ten wheel slots and that slot has a key. */
+    public static String moveKeyLabel(String move) {
+        for (int i = 0; i < Math.min(10, ClientWheel.names.size()); i++) {
+            if (ClientWheel.names.get(i).equalsIgnoreCase(move)) return moveKeyLabel(i);
+        }
+        return null;
+    }
+
     private ClientSetup() {}
 
     /** The Spirit Anvil's screen. */
@@ -40,5 +66,6 @@ public final class ClientSetup {
         event.register(MountClient.MOVE_KEY);
         event.register(ArtifactClient.KEY);
         event.register(QUICK_SWAP_KEY);
+        for (KeyMapping k : MOVE_KEYS) event.register(k);
     }
 }
