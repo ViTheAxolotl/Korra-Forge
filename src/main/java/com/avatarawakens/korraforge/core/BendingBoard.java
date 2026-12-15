@@ -45,8 +45,15 @@ public final class BendingBoard {
     }
 
     public static void update(ServerPlayer player, BendingPlayer bp) {
+        // 2.19.0: players with the Korra Forge client get the custom bending board (drawn by their game, see
+        // client/BendingHud), so the scoreboard sidebar is only a fallback for clients without it.
+        if (com.avatarawakens.korraforge.net.Network.hasClient(player)) {
+            hideSidebar(player);
+            com.avatarawakens.korraforge.net.Network.syncBoard(player, bp, false);
+            return;
+        }
         if (!bp.isBoardEnabled() || !bp.hasAnyElement()) {
-            hide(player);
+            hideSidebar(player);
             return;
         }
         UUID id = player.getUUID();
@@ -129,6 +136,13 @@ public final class BendingBoard {
     }
 
     public static void hide(ServerPlayer player) {
+        hideSidebar(player);
+        if (com.avatarawakens.korraforge.net.Network.hasClient(player)) {
+            com.avatarawakens.korraforge.net.Network.syncBoard(player, BendingData.get(player), false);
+        }
+    }
+
+    private static void hideSidebar(ServerPlayer player) {
         if (SHOWN.remove(player.getUUID()) != null) {
             send(player, new ClientboundSetObjectivePacket(objective(player), ClientboundSetObjectivePacket.METHOD_REMOVE));
         }

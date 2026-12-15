@@ -69,6 +69,12 @@ public final class ClientEvents {
         Network.CHANNEL.sendToServer(new Network.SelectMove(next));
     }
 
+    /** 2.19.0: leaving a world clears the bending board, so the next world starts fresh. */
+    @SubscribeEvent
+    public static void onLogout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        BendingHud.reset();
+    }
+
     private static java.util.List<String> lastKeys;
     private static Object lastKeysPlayer;
 

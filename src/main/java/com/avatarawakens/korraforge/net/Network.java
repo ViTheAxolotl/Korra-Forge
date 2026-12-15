@@ -34,7 +34,7 @@ import java.util.function.Supplier;
  * Client to server: the F key actions and the wheel choice. Server to client: what's on the wheel.
  */
 public final class Network {
-    private static final String VERSION = "9";
+    private static final String VERSION = "10";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(KorraForge.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -84,6 +84,9 @@ public final class Network {
                 .consumerMainThread(com.avatarawakens.korraforge.team.TeamNetwork.TeamAction::handle).add();
         CHANNEL.messageBuilder(MoveKeys.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(MoveKeys::encode).decoder(MoveKeys::decode).consumerMainThread(MoveKeys::handle).add();
+        // 2.19.0: the custom bending board
+        CHANNEL.messageBuilder(BoardSync.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(BoardSync::encode).decoder(BoardSync::decode).consumerMainThread(BoardSync::handle).add();
     }
 
     // ---- server side ----
@@ -100,6 +103,26 @@ public final class Network {
 
     public static void forget(UUID id) {
         LAST_SENT.remove(id);
+        LAST_BOARD.remove(id);
+    }
+
+    /** What each player's bending board was last told (shown, hints, cooldowns), so it's only re-sent when it changes. */
+    private static final Map<UUID, String> LAST_BOARD = new HashMap<>();
+
+    /** True if this player's game has the Korra Forge client (and so draws the custom bending board). */
+    public static boolean hasClient(ServerPlayer player) {
+        return player.connection != null && CHANNEL.isRemotePresent(player.connection.connection);
+    }
+
+    /** Send the bending board's state (shown or not, the hints, the wheel's cooldowns) if it changed (or always, if force). */
+    public static void syncBoard(ServerPlayer player, BendingPlayer bp, boolean force) {
+        // The wheel itself comes in WheelSync (only sent when it changed): keep it current for the board.
+        syncWheel(player, false);
+        BoardSync msg = BoardSync.of(bp);
+        String key = msg.signature();
+        if (!force && key.equals(LAST_BOARD.get(player.getUUID()))) return;
+        LAST_BOARD.put(player.getUUID(), key);
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), msg);
     }
 
     // ---- messages ----
@@ -187,6 +210,75 @@ public final class Network {
             for (String l : labels) clean.add(l.replace("\u00a7", "").trim());
             BendingBoard.setKeys(player, clean);
             BendingBoard.update(player, BendingData.get(player));
+        }
+    }
+
+    /**
+     * 2.19.0: the custom bending board. Whether it's shown (the board is on and you have bending), whether to show the
+     * key hints, and the moves on your wheel that are on cooldown: when each one ends (server clock, so the client can
+     * tell a new cooldown from the same one) and how long is left.
+     */
+    public record BoardSync(boolean show, boolean hints, List<String> moves, List<Long> until, List<Long> remaining) {
+        static BoardSync of(BendingPlayer bp) {
+            boolean show = bp.isBoardEnabled() && bp.hasAnyElement();
+            boolean hints;
+            try {
+                hints = com.avatarawakens.korraforge.rpg.RpgConfig.MENU_BOARD_HINTS.get();
+            } catch (IllegalStateException notLoaded) {
+                hints = true;
+            }
+            List<String> moves = new ArrayList<>();
+            List<Long> until = new ArrayList<>();
+            List<Long> remaining = new ArrayList<>();
+            long now = System.currentTimeMillis();
+            if (show) {
+                for (String n : bp.getWheel()) {
+                    Ability a = Abilities.get(n);
+                    if (a == null || moves.contains(a.name)) continue;
+                    long end = bp.cooldownUntil(a.name);
+                    if (end <= now) continue;
+                    moves.add(a.name);
+                    until.add(end);
+                    remaining.add(end - now);
+                }
+            }
+            return new BoardSync(show, hints, moves, until, remaining);
+        }
+
+        String signature() {
+            StringBuilder sb = new StringBuilder().append(show).append('|').append(hints);
+            for (int i = 0; i < moves.size(); i++) sb.append('|').append(moves.get(i)).append(':').append(until.get(i));
+            return sb.toString();
+        }
+
+        void encode(FriendlyByteBuf buf) {
+            buf.writeBoolean(show);
+            buf.writeBoolean(hints);
+            buf.writeVarInt(moves.size());
+            for (int i = 0; i < moves.size(); i++) {
+                buf.writeUtf(moves.get(i), 64);
+                buf.writeLong(until.get(i));
+                buf.writeVarLong(remaining.get(i));
+            }
+        }
+
+        static BoardSync decode(FriendlyByteBuf buf) {
+            boolean show = buf.readBoolean();
+            boolean hints = buf.readBoolean();
+            int n = Math.min(buf.readVarInt(), 64);
+            List<String> moves = new ArrayList<>();
+            List<Long> until = new ArrayList<>();
+            List<Long> remaining = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                moves.add(buf.readUtf(64));
+                until.add(buf.readLong());
+                remaining.add(buf.readVarLong());
+            }
+            return new BoardSync(show, hints, moves, until, remaining);
+        }
+
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.avatarawakens.korraforge.client.BendingHud.apply(this));
         }
     }
 

@@ -59,6 +59,12 @@ public final class ClientSetup {
         });
     }
 
+    /** 2.19.0: the custom bending board, drawn over the scoreboard's place on the right. */
+    @SubscribeEvent
+    public static void onOverlays(net.minecraftforge.client.event.RegisterGuiOverlaysEvent event) {
+        event.registerAbove(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.SCOREBOARD.id(), "bending_board", BendingHud::render);
+    }
+
     @SubscribeEvent
     public static void onKeys(RegisterKeyMappingsEvent event) {
         event.register(WHEEL_KEY);

@@ -354,6 +354,12 @@ public class BendingPlayer {
         return until == null ? 0 : Math.max(0, until - System.currentTimeMillis());
     }
 
+    /** When this move's cooldown ends (System.currentTimeMillis()), or 0 if it has none. */
+    public long cooldownUntil(String ability) {
+        Long until = cooldowns.get(ability);
+        return until == null ? 0 : until;
+    }
+
     public void addCooldown(String ability, long millis) {
         if (millis <= 0) return;
         // Blue fire: fire abilities recharge faster (ProjectKorra's BlueFire.CooldownFactor, 0.9).
