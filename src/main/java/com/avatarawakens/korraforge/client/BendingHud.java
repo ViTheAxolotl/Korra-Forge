@@ -103,8 +103,8 @@ public final class BendingHud {
         else if (!held) footer.add(Component.literal("Hold your bending item").withStyle(ChatFormatting.YELLOW));
         if (hints) {
             String k = ClientSetup.WHEEL_KEY.isUnbound() ? "?" : ClientSetup.WHEEL_KEY.getTranslatedKeyMessage().getString();
-            footer.add(hint(k, "Wheel", "Shift+" + k, "Menu"));
-            footer.add(hint("Ctrl+" + k, on ? "Turn off" : "Turn on", null, null));
+            footer.add(hint(k, "Wheel", "Sh+" + k, "Menu"));
+            footer.add(hint("Ctl+" + k, on ? "Turn off" : "Turn on", null, null));
         }
 
         // Rows and columns: as many rows as fit on screen, then another column.
@@ -136,7 +136,10 @@ public final class BendingHud {
         int height = 2 * PAD + headerH + rows * ROW_H + footerH;
 
         int x1 = sw - MARGIN, x0 = x1 - width;
-        int y0 = Math.max(MARGIN, (sh - height) / 2), y1 = y0 + height;
+        // A little above the middle of the screen (clear of the hotbar side), but below the corner icons other mods put there.
+        int y0 = Math.max(MARGIN + 20, Math.min((int) (sh * 0.4f) - height / 2, sh - height - MARGIN));
+        y0 = Math.max(MARGIN, y0);
+        int y1 = y0 + height;
 
         // Panel: dark glass with a thin line of the element's colour along the top.
         g.fill(x0, y0, x1, y1, BG);

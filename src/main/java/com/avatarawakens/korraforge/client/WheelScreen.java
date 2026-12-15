@@ -148,17 +148,6 @@ public class WheelScreen extends Screen {
             }
             g.pose().popPose();
         }
-        // 2.18.8: the key set for each of the first ten slots, just outside its slice (nothing when it has none).
-        for (int i = 0; i < Math.min(n, 10); i++) {
-            String key = ClientSetup.moveKeyLabel(i);
-            if (key == null) continue;
-            double mid = -Math.PI / 2 + i * slice;
-            float kr = ro + 9;
-            float kx = cx + (float) Math.cos(mid) * kr, ky = cy + (float) Math.sin(mid) * kr;
-            int kw = font.width(key);
-            g.fill((int) kx - kw / 2 - 2, (int) ky - 6, (int) kx + kw - kw / 2 + 2, (int) ky + 5, 0xC0101418);
-            g.drawString(font, key, (int) kx - kw / 2, (int) ky - 4, 0xFFF0C050, false);
-        }
         // Your bending item above the centre text.
         try {
             if (!ClientWheel.element.isEmpty()) {

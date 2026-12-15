@@ -35,7 +35,16 @@ public final class ClientSetup {
         if (i < 0 || i >= MOVE_KEYS.length || MOVE_KEYS[i].isUnbound()) return null;
         String s = MOVE_KEYS[i].getTranslatedKeyMessage().getString();
         s = s.replace("Left ", "L").replace("Right ", "R").replace("Keypad ", "Num").replace("Button ", "M");
+        s = shortMods(s);
         return s.isEmpty() ? null : s;
+    }
+
+    /** 2.19.3: short modifier names, so "SHIFT + 1" reads "Sh+1" (also "Ctl+", "Alt+", "Cmd+"). */
+    public static String shortMods(String s) {
+        return s.replaceAll("(?i)shift\\s*\\+\\s*", "Sh+")
+                .replaceAll("(?i)(ctrl|control)\\s*\\+\\s*", "Ctl+")
+                .replaceAll("(?i)alt\\s*\\+\\s*", "Alt+")
+                .replaceAll("(?i)(cmd|command)\\s*\\+\\s*", "Cmd+");
     }
 
     /** The key label for this move, if it sits in one of the first ten wheel slots and that slot has a key. */
