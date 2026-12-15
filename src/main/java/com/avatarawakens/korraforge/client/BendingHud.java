@@ -122,11 +122,13 @@ public final class BendingHud {
             String key = i < 10 ? ClientSetup.moveKeyLabel(i) : null;
             badges[i] = key != null ? key : String.valueOf(i + 1);
             badgeW = Math.max(badgeW, font.width(badges[i]));
-            nameW = Math.max(nameW, font.width(Component.literal(names.get(i)).withStyle(Style.EMPTY.withBold(true))));
+            // Names aren't bold (the selected move has its highlight instead), so the board is only as wide as the
+            // longest name and doesn't change width when you change move.
+            nameW = Math.max(nameW, font.width(names.get(i)));
         }
-        badgeW += 2;
-        int timerW = font.width("0.0s");
-        int colW = 3 + badgeW + 3 + Math.max(nameW, 40) + 4 + timerW + 1;
+        // While a move is on cooldown its badge shows the seconds left instead, so the badge fits "0.0" too.
+        badgeW = Math.max(badgeW, font.width("0.0")) + 2;
+        int colW = 3 + badgeW + 3 + Math.max(nameW, 40) + 3;
         if (n == 0) colW = font.width("Your wheel is empty") + 8;
 
         int width = cols * colW + (cols - 1) * 3;
@@ -173,14 +175,19 @@ public final class BendingHud {
             int bx = rx + 3;
             g.fill(bx, ry, bx + badgeW, ry + ROW_H - 1, BADGE);
             boolean isKey = i < 10 && ClientSetup.moveKeyLabel(i) != null;
+            String badge = badges[i];
             int badgeColor = isKey ? 0xFFE6E6E6 : 0xFF000000 | TEXT_FAINT;
-            g.drawString(font, badges[i], bx + (badgeW - font.width(badges[i])) / 2 + 1, ry + 1, badgeColor, false);
+            if (cooling) {
+                badge = left >= 9_950 ? String.valueOf((left + 999) / 1000) : String.format(java.util.Locale.ROOT, "%.1f", left / 1000f);
+                badgeColor = 0xFF000000 | Draw.mix(color, 0xFFFFFF, 0.35f);
+            }
+            g.drawString(font, badge, bx + (badgeW - font.width(badge)) / 2 + 1, ry + 1, badgeColor, false);
 
             int nx = bx + badgeW + 3;
             int nameColor = color;
             if (cooling || !on) nameColor = Draw.mix(color, 0x505860, 0.6f);
-            Component name = Component.literal(names.get(i)).withStyle(Style.EMPTY.withBold(selected));
-            g.drawString(font, name, nx, ry + 1, 0xFF000000 | nameColor, selected && !cooling && on);
+            if (selected && !cooling && on) nameColor = Draw.mix(color, 0xFFFFFF, 0.25f);
+            g.drawString(font, names.get(i), nx, ry + 1, 0xFF000000 | nameColor, selected && !cooling && on);
 
             if (cooling) {
                 float frac = Math.min(1f, left / (float) cd[2]);
@@ -188,8 +195,6 @@ public final class BendingHud {
                 int barW = barX1 - nx;
                 g.fill(nx, ry + ROW_H - 1, barX1, ry + ROW_H, 0x40000000 | color);
                 g.fill(nx, ry + ROW_H - 1, nx + Math.max(1, Math.round(barW * frac)), ry + ROW_H, 0xD0000000 | color);
-                String t = left >= 9_950 ? (left + 999) / 1000 + "s" : String.format(java.util.Locale.ROOT, "%.1fs", left / 1000f);
-                g.drawString(font, t, barX1 - font.width(t), ry + 1, 0xFF000000 | TEXT_DIM, false);
             }
         }
 
